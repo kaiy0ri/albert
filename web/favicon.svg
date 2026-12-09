@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Kaiyori mark: a K whose upper arm climbs in small steps. -->
+  <rect width="32" height="32" rx="8" fill="#ff4a1c"/>
+  <path fill="#140d0a" d="M7 6h5v20H7zM12 13h4V9.5h4V6h5v5h-4v3.5h-4V18h-5zM12 16h5.5l8 10H20z"/>
+</svg>
