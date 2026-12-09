@@ -133,7 +133,7 @@ func TestCrateSendsUserAgent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ua != "albert (github.com/kamllistos/albert)" {
+	if ua != "albert (github.com/kaiy0ri/albert)" {
 		t.Fatalf("User-Agent = %q", ua)
 	}
 	want := Pkg{Name: "ripgrep", Version: "14.1.1", Description: "fast grep", Homepage: "https://github.com/BurntSushi/ripgrep"}
@@ -214,7 +214,7 @@ func TestRegistryBadJSON(t *testing.T) {
 
 func TestNewerAlbert(t *testing.T) {
 	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/repos/kamllistos/albert/releases/latest" {
+		if r.URL.Path != "/repos/kaiy0ri/albert/releases/latest" {
 			t.Errorf("path %q", r.URL.Path)
 		}
 		w.Write([]byte(`{"tag_name":"v0.1.10"}`))

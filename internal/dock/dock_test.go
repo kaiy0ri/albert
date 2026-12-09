@@ -28,7 +28,7 @@ func TestImage(t *testing.T) {
 	if got := Image("dev"); got != "albert-ui:dev" {
 		t.Fatalf("Image(dev) = %q", got)
 	}
-	if got := Image("1.2.3"); got != "ghcr.io/kamllistos/albert-ui:1.2.3" {
+	if got := Image("1.2.3"); got != "ghcr.io/kaiy0ri/albert-ui:1.2.3" {
 		t.Fatalf("Image(1.2.3) = %q", got)
 	}
 }
@@ -60,9 +60,9 @@ func TestReadyOK(t *testing.T) {
 
 func TestEnsureImageUsesExisting(t *testing.T) {
 	f := &runner.Fake{Responses: map[string]runner.Result{
-		"docker image inspect ghcr.io/kamllistos/albert-ui:1.0.0": ok("[]"),
+		"docker image inspect ghcr.io/kaiy0ri/albert-ui:1.0.0": ok("[]"),
 	}}
-	if err := (Docker{R: f}).EnsureImage(context.Background(), "ghcr.io/kamllistos/albert-ui:1.0.0", fstest.MapFS{}); err != nil {
+	if err := (Docker{R: f}).EnsureImage(context.Background(), "ghcr.io/kaiy0ri/albert-ui:1.0.0", fstest.MapFS{}); err != nil {
 		t.Fatal(err)
 	}
 	if len(f.Calls) != 1 {
@@ -71,7 +71,7 @@ func TestEnsureImageUsesExisting(t *testing.T) {
 }
 
 func TestEnsureImagePullsRegistryImage(t *testing.T) {
-	img := "ghcr.io/kamllistos/albert-ui:1.0.0"
+	img := "ghcr.io/kaiy0ri/albert-ui:1.0.0"
 	f := &runner.Fake{Responses: map[string]runner.Result{
 		"docker image inspect " + img: fail("No such image"),
 		"docker pull " + img:          ok("pulled"),
@@ -112,7 +112,7 @@ func TestEnsureImageDevBuildsLocally(t *testing.T) {
 }
 
 func TestEnsureImageFallsBackToBuildWhenPullFails(t *testing.T) {
-	img := "ghcr.io/kamllistos/albert-ui:1.0.0"
+	img := "ghcr.io/kaiy0ri/albert-ui:1.0.0"
 	tmp := filepath.Join(t.TempDir(), "ctx")
 	if err := os.Mkdir(tmp, 0o755); err != nil {
 		t.Fatal(err)
@@ -235,7 +235,7 @@ func TestHasImage(t *testing.T) {
 	if !d.HasImage(context.Background(), "albert-ui:dev") {
 		t.Fatal("HasImage false for a present image")
 	}
-	if d.HasImage(context.Background(), "ghcr.io/kamllistos/albert-ui:1.0.0") {
+	if d.HasImage(context.Background(), "ghcr.io/kaiy0ri/albert-ui:1.0.0") {
 		t.Fatal("HasImage true for a missing image")
 	}
 }
@@ -249,10 +249,10 @@ const (
 func TestRemoveImagesRemovesBuildAndEveryRegistryTag(t *testing.T) {
 	f := &runner.Fake{Responses: map[string]runner.Result{
 		rmContainer: ok("albert-ui"),
-		imageList:   ok("ghcr.io/kamllistos/albert-ui:0.9.0\nghcr.io/kamllistos/albert-ui:<none>\nghcr.io/kamllistos/albert-ui:1.0.0\nnginx:latest\nghcr.io/kamllistos/other:1\n"),
-		"docker rmi ghcr.io/kamllistos/albert-ui:1.0.0": ok("Untagged"),
+		imageList:   ok("ghcr.io/kaiy0ri/albert-ui:0.9.0\nghcr.io/kaiy0ri/albert-ui:<none>\nghcr.io/kaiy0ri/albert-ui:1.0.0\nnginx:latest\nghcr.io/kaiy0ri/other:1\n"),
+		"docker rmi ghcr.io/kaiy0ri/albert-ui:1.0.0": ok("Untagged"),
 		"docker rmi albert-ui:dev":                      fail("Error response from daemon: No such image: albert-ui:dev"),
-		"docker rmi ghcr.io/kamllistos/albert-ui:0.9.0": ok("Untagged"),
+		"docker rmi ghcr.io/kaiy0ri/albert-ui:0.9.0": ok("Untagged"),
 	}}
 	if err := (Docker{R: f}).RemoveImages(context.Background(), "1.0.0"); err != nil {
 		t.Fatal(err)
@@ -260,9 +260,9 @@ func TestRemoveImagesRemovesBuildAndEveryRegistryTag(t *testing.T) {
 	want := []string{
 		rmContainer, // the --rm container would race the image removal
 		imageList,
-		"docker rmi ghcr.io/kamllistos/albert-ui:1.0.0",
+		"docker rmi ghcr.io/kaiy0ri/albert-ui:1.0.0",
 		"docker rmi albert-ui:dev",
-		"docker rmi ghcr.io/kamllistos/albert-ui:0.9.0",
+		"docker rmi ghcr.io/kaiy0ri/albert-ui:0.9.0",
 	}
 	if strings.Join(f.Calls, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("calls =\n%s\nwant\n%s", strings.Join(f.Calls, "\n"), strings.Join(want, "\n"))
@@ -286,16 +286,16 @@ func TestRemoveImagesIgnoresMissingImages(t *testing.T) {
 func TestRemoveImagesReportsFailuresButTriesTheRest(t *testing.T) {
 	f := &runner.Fake{Responses: map[string]runner.Result{
 		rmContainer: fail(noContainer),
-		imageList:   ok("ghcr.io/kamllistos/albert-ui:0.9.0\n"),
-		"docker rmi ghcr.io/kamllistos/albert-ui:1.0.0": fail("conflict: image is being used by running container abc"),
+		imageList:   ok("ghcr.io/kaiy0ri/albert-ui:0.9.0\n"),
+		"docker rmi ghcr.io/kaiy0ri/albert-ui:1.0.0": fail("conflict: image is being used by running container abc"),
 		"docker rmi albert-ui:dev":                      fail("No such image"),
-		"docker rmi ghcr.io/kamllistos/albert-ui:0.9.0": ok("Untagged"),
+		"docker rmi ghcr.io/kaiy0ri/albert-ui:0.9.0": ok("Untagged"),
 	}}
 	err := (Docker{R: f}).RemoveImages(context.Background(), "1.0.0")
 	if err == nil || !strings.Contains(err.Error(), "being used by running container") {
 		t.Fatalf("err = %v, want the docker message", err)
 	}
-	if !hasCall(f, "docker rmi ghcr.io/kamllistos/albert-ui:0.9.0") {
+	if !hasCall(f, "docker rmi ghcr.io/kaiy0ri/albert-ui:0.9.0") {
 		t.Fatalf("calls = %v, want the remaining tags still removed", f.Calls)
 	}
 }
@@ -348,7 +348,7 @@ func TestRemoveImagesReportsContainerFailureButStillRemovesImages(t *testing.T) 
 func TestRemoveImagesSkipsUntaggedImages(t *testing.T) {
 	f := &runner.Fake{Responses: map[string]runner.Result{
 		rmContainer:                fail(noContainer),
-		imageList:                  ok("ghcr.io/kamllistos/albert-ui:<none>\n"),
+		imageList:                  ok("ghcr.io/kaiy0ri/albert-ui:<none>\n"),
 		"docker rmi albert-ui:dev": ok("Untagged"),
 	}}
 	if err := (Docker{R: f}).RemoveImages(context.Background(), "dev"); err != nil {

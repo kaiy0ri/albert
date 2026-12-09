@@ -1,6 +1,6 @@
 # Albert
 
-[![test](https://github.com/kamllistos/albert/actions/workflows/test.yml/badge.svg)](https://github.com/kamllistos/albert/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![test](https://github.com/kaiy0ri/albert/actions/workflows/test.yml/badge.svg)](https://github.com/kaiy0ri/albert/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Albert shows every tool installed on your Mac or Linux machine by Homebrew, pip, npm and other package managers in one place, tells you which ones have updates, and lets you update or install them with a click. It runs on your computer; the only network traffic is your package managers and version lookups on public registries.
 
@@ -11,13 +11,13 @@ Albert shows every tool installed on your Mac or Linux machine by Homebrew, pip,
 **Mac, with Homebrew** (recommended):
 
 ```sh
-brew install kamllistos/tap/albert
+brew install kaiy0ri/tap/albert
 ```
 
 **Mac or Linux, with the install script** — paste this into a terminal:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/kamllistos/albert/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/kaiy0ri/albert/main/install.sh | sh
 ```
 
 **Linux, with Go** (Go 1.26 or later):
@@ -66,7 +66,7 @@ If you installed with Homebrew, finish with `brew uninstall albert`. Albert neve
 ```sh
 albert down
 rm -rf ~/.albert
-docker rmi albert-ui:dev $(docker images ghcr.io/kamllistos/albert-ui --format '{{.Repository}}:{{.Tag}}' 2>/dev/null) 2>/dev/null
+docker rmi albert-ui:dev $(docker images ghcr.io/kaiy0ri/albert-ui --format '{{.Repository}}:{{.Tag}}' 2>/dev/null) 2>/dev/null
 rm -f ~/.local/bin/albert        # or: brew uninstall albert
 ```
 
@@ -141,13 +141,13 @@ go build ./cmd/albert  # build the binary
 
 Albert needs Go (the version in `go.mod`) and only depends on `fsnotify`. The tests never run real installs and never touch the network.
 
-The web page lives in `web/` and the container recipe in `docker/`; both are embedded in the binary. A `dev` build builds the container image locally the first time you run `albert up`; release builds pull `ghcr.io/kamllistos/albert-ui:<version>` and fall back to building locally if that fails.
+The web page lives in `web/` and the container recipe in `docker/`; both are embedded in the binary. A `dev` build builds the container image locally the first time you run `albert up`; release builds pull `ghcr.io/kaiy0ri/albert-ui:<version>` and fall back to building locally if that fails.
 
 ### Releasing (maintainers)
 
 Pushing a tag like `v0.1.0` runs two workflows: `release.yml` (GoReleaser builds `albert_darwin_arm64.tar.gz`, `albert_darwin_amd64.tar.gz` and `checksums.txt` for a GitHub release; `install.sh` downloads these names, so change them together) and `image.yml` (builds the `albert-ui` image for linux/amd64 and linux/arm64 and pushes it to GHCR as `:<version>` and `:latest`). `test.yml` runs `go vet` and `go test -race` on every push and pull request.
 
-The release also updates the Homebrew cask in [`kamllistos/homebrew-tap`](https://github.com/kamllistos/homebrew-tap) when the repository secret `HOMEBREW_TAP_GITHUB_TOKEN` is set (a fine-grained token with *Contents: read and write* on that tap repo only). Without the secret the release still succeeds and the tap step is skipped. After the first release, make sure the `albert-ui` package on GHCR is public so `albert up` can pull it instead of building it locally.
+The release also updates the Homebrew cask in [`kaiy0ri/homebrew-tap`](https://github.com/kaiy0ri/homebrew-tap) when the repository secret `HOMEBREW_TAP_GITHUB_TOKEN` is set (a fine-grained token with *Contents: read and write* on that tap repo only). Without the secret the release still succeeds and the tap step is skipped. After the first release, make sure the `albert-ui` package on GHCR is public so `albert up` can pull it instead of building it locally.
 
 ## License
 

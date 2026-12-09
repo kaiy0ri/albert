@@ -5,7 +5,7 @@ Albert runs package-manager commands on your Mac, so security reports matter to 
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Use GitHub's private reporting instead:
-**Security → Report a vulnerability** on https://github.com/kamllistos/albert/security/advisories/new
+**Security → Report a vulnerability** on https://github.com/kaiy0ri/albert/security/advisories/new
 
 Include what you found, how to reproduce it, and which version (`albert version`) you tested. You'll get a reply within 7 days.
 
