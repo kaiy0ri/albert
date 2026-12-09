@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Kaiyori mark: a K whose upper arm climbs in small steps. -->
+  <!-- Albert mark: an A whose peak climbs in small steps, like the K. -->
   <rect width="32" height="32" rx="8" fill="#ff4a1c"/>
-  <path fill="#140d0a" d="M7 6h5v20H7zM12 13h4V9.5h4V6h5v5h-4v3.5h-4V18h-5zM12 16h5.5l8 10H20z"/>
+  <path fill="#140d0a" d="M12.5 6h7v3.5h-7zM10 9.5h4V13h-4zM18 9.5h4V13h-4zM7 13h5v13H7zM20 13h5v13h-5zM12 17h8v3.5h-8z"/>
 </svg>
