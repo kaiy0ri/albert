@@ -8,7 +8,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 func ok(out string) runner.Result { return runner.Result{Stdout: []byte(out)} }
@@ -251,7 +251,7 @@ func TestRemoveImagesRemovesBuildAndEveryRegistryTag(t *testing.T) {
 		rmContainer: ok("albert-ui"),
 		imageList:   ok("ghcr.io/kaiy0ri/albert-ui:0.9.0\nghcr.io/kaiy0ri/albert-ui:<none>\nghcr.io/kaiy0ri/albert-ui:1.0.0\nnginx:latest\nghcr.io/kaiy0ri/other:1\n"),
 		"docker rmi ghcr.io/kaiy0ri/albert-ui:1.0.0": ok("Untagged"),
-		"docker rmi albert-ui:dev":                      fail("Error response from daemon: No such image: albert-ui:dev"),
+		"docker rmi albert-ui:dev":                   fail("Error response from daemon: No such image: albert-ui:dev"),
 		"docker rmi ghcr.io/kaiy0ri/albert-ui:0.9.0": ok("Untagged"),
 	}}
 	if err := (Docker{R: f}).RemoveImages(context.Background(), "1.0.0"); err != nil {
@@ -288,7 +288,7 @@ func TestRemoveImagesReportsFailuresButTriesTheRest(t *testing.T) {
 		rmContainer: fail(noContainer),
 		imageList:   ok("ghcr.io/kaiy0ri/albert-ui:0.9.0\n"),
 		"docker rmi ghcr.io/kaiy0ri/albert-ui:1.0.0": fail("conflict: image is being used by running container abc"),
-		"docker rmi albert-ui:dev":                      fail("No such image"),
+		"docker rmi albert-ui:dev":                   fail("No such image"),
 		"docker rmi ghcr.io/kaiy0ri/albert-ui:0.9.0": ok("Untagged"),
 	}}
 	err := (Docker{R: f}).RemoveImages(context.Background(), "1.0.0")

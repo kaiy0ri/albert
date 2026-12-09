@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kamllistos/albert/internal/state"
+	"github.com/kaiy0ri/albert/internal/state"
 )
 
 const (

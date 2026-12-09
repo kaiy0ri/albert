@@ -14,10 +14,10 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/kamllistos/albert/internal/dock"
-	"github.com/kamllistos/albert/internal/provider"
-	"github.com/kamllistos/albert/internal/registry"
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/dock"
+	"github.com/kaiy0ri/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/registry"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 var version = "dev"

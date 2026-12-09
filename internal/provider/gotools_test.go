@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kamllistos/albert/internal/registry"
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/registry"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 // goBinDir returns a temp bin dir holding an empty file per name.

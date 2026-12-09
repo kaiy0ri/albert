@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 const (

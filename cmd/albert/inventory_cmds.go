@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/kamllistos/albert/internal/inventory"
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/inventory"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // searchTimeout bounds each provider's search.

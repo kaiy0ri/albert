@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 const searchCap = 20
