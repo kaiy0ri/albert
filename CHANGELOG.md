@@ -2,6 +2,13 @@
 
 What changed in Albert, newest first.
 
+## 0.1.12 (2026-12-09)
+
+- **Renamed to kaiy0ri.** The account and all links now use `kaiy0ri` instead of `kamllistos`. The license and brand text say kaiy0ri too.
+- **New icon.** The browser tab icon is now a K.
+- **New Docker image.** The image is now `ghcr.io/kaiy0ri/albert-ui`.
+- **New Go module path: `github.com/kaiy0ri/albert`.** If you installed with `go install` on v0.1.11 or older, install from `github.com/kaiy0ri/albert/cmd/albert@latest` from now on. The old path no longer works for new releases. Homebrew and install script (curl) users are not affected.
+
 ## 0.1.11 (2026-11-17)
 
 - The apt list shows the packages you installed, not Ubuntu's base system and libraries (which Ubuntu marks as manually installed). Run `albert list --deps` or tick "Show dependencies" to see them all.
