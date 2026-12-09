@@ -16,12 +16,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kamllistos/albert/internal/inventory"
-	"github.com/kamllistos/albert/internal/jobs"
-	"github.com/kamllistos/albert/internal/provider"
-	"github.com/kamllistos/albert/internal/registry"
-	"github.com/kamllistos/albert/internal/runner"
-	"github.com/kamllistos/albert/internal/watch"
+	"github.com/kaiy0ri/albert/internal/inventory"
+	"github.com/kaiy0ri/albert/internal/jobs"
+	"github.com/kaiy0ri/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/registry"
+	"github.com/kaiy0ri/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/watch"
 )
 
 // RunOptions configures the agent process.

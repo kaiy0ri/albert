@@ -11,8 +11,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kamllistos/albert/internal/registry"
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/registry"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 const pipManagedMsg = "pip refused: this Python is managed by Homebrew. Use uv or pipx for tools."

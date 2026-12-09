@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kamllistos/albert/internal/inventory"
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/inventory"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // fakeProvider is a test-only provider whose Upgrade and Install are

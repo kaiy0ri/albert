@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // ListTimeout and OutdatedTimeout bound each provider's List and Outdated call.

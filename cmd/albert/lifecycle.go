@@ -21,12 +21,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/kamllistos/albert"
-	"github.com/kamllistos/albert/internal/agent"
-	"github.com/kamllistos/albert/internal/dock"
-	"github.com/kamllistos/albert/internal/jobs"
-	"github.com/kamllistos/albert/internal/runner"
-	"github.com/kamllistos/albert/internal/state"
+	"github.com/kaiy0ri/albert"
+	"github.com/kaiy0ri/albert/internal/agent"
+	"github.com/kaiy0ri/albert/internal/dock"
+	"github.com/kaiy0ri/albert/internal/jobs"
+	"github.com/kaiy0ri/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/state"
 )
 
 const (
@@ -481,7 +481,7 @@ func upgradeHint() string {
 		return "brew update && brew upgrade albert"
 	}
 	if goInstalled {
-		return "go install github.com/kamllistos/albert/cmd/albert@latest"
+		return "go install github.com/kaiy0ri/albert/cmd/albert@latest"
 	}
 	return "curl -fsSL https://raw.githubusercontent.com/kaiy0ri/albert/main/install.sh | sh"
 }

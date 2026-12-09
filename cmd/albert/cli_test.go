@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // fakeProvider is an in-memory provider.Provider. It records Upgrade and

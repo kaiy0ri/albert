@@ -17,9 +17,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/kamllistos/albert/internal/inventory"
-	"github.com/kamllistos/albert/internal/jobs"
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/inventory"
+	"github.com/kaiy0ri/albert/internal/jobs"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // Config is the server's security and UI setup.

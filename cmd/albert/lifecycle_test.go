@@ -19,8 +19,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kamllistos/albert/internal/dock"
-	"github.com/kamllistos/albert/internal/state"
+	"github.com/kaiy0ri/albert/internal/dock"
+	"github.com/kaiy0ri/albert/internal/state"
 )
 
 // lcDocker is a fake docker control that records what it was asked to do.

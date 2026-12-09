@@ -1,4 +1,4 @@
-module github.com/kamllistos/albert
+module github.com/kaiy0ri/albert
 
 go 1.26.5
 

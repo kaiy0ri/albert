@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/kamllistos/albert/internal/registry"
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/registry"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 var cargoLine = regexp.MustCompile(`^(\S+) v([^\s:]+)(?: \((.+)\))?:$`)

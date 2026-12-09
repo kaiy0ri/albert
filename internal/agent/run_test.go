@@ -15,7 +15,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 func freePort(t *testing.T) int {

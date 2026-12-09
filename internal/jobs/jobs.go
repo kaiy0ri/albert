@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kamllistos/albert/internal/inventory"
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/inventory"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // Job kinds and statuses.

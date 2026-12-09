@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/kamllistos/albert/internal/state"
+	"github.com/kaiy0ri/albert/internal/state"
 )
 
 // brewHint is shown when Homebrew owns the albert program.

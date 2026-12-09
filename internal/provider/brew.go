@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 const prefixTimeout = 5 * time.Second

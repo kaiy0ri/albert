@@ -12,8 +12,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kamllistos/albert/internal/registry"
-	"github.com/kamllistos/albert/internal/runner"
+	"github.com/kaiy0ri/albert/internal/registry"
+	"github.com/kaiy0ri/albert/internal/runner"
 )
 
 var bunLine = regexp.MustCompile(`── (@?[^@\s]+)@(\S+)`)

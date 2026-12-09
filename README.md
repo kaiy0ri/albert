@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/kaiy0ri/albert/main/install.sh | sh
 **Linux, with Go** (Go 1.26 or later):
 
 ```sh
-go install github.com/kamllistos/albert/cmd/albert@latest
+go install github.com/kaiy0ri/albert/cmd/albert@latest
 ```
 
 Albert works on Apple silicon and Intel Macs running macOS 12 (Monterey) or later, and on 64-bit Linux (x86-64 and ARM). On Linux, Albert opens in your browser without Docker. The script installs into `~/.local/bin` and tells you if that folder needs adding to your PATH; `go install` puts Albert in Go's bin folder (`go env GOPATH`/bin).

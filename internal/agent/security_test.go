@@ -11,8 +11,8 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/kamllistos/albert"
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 func withHeader(k, v string) func(*http.Request) {

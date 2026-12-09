@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kamllistos/albert/internal/provider"
+	"github.com/kaiy0ri/albert/internal/provider"
 )
 
 // fakeProvider is a configurable provider.Provider for tests.
