@@ -48,8 +48,8 @@ checksum:
 changelog:
   disable: true
 
-# Homebrew (Mac only): `brew install kamllistos/tap/albert`. Publishes the cask to the
-# kamllistos/homebrew-tap repo. Needs the HOMEBREW_TAP_GITHUB_TOKEN secret (a
+# Homebrew (Mac only): `brew install kaiy0ri/tap/albert`. Publishes the cask to the
+# kaiy0ri/homebrew-tap repo. Needs the HOMEBREW_TAP_GITHUB_TOKEN secret (a
 # token that can push to that repo); without it the release still succeeds and
 # just skips the tap update.
 homebrew_casks:
@@ -58,10 +58,10 @@ homebrew_casks:
       - albert-darwin
     binaries:
       - albert
-    homepage: "https://github.com/kamllistos/albert"
+    homepage: "https://github.com/kaiy0ri/albert"
     description: "See, update and install every dev tool on your Mac in one place"
     repository:
-      owner: kamllistos
+      owner: kaiy0ri
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     # release.yml always defines this variable (empty when the secret is unset).

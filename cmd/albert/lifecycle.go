@@ -483,7 +483,7 @@ func upgradeHint() string {
 	if goInstalled {
 		return "go install github.com/kamllistos/albert/cmd/albert@latest"
 	}
-	return "curl -fsSL https://raw.githubusercontent.com/kamllistos/albert/main/install.sh | sh"
+	return "curl -fsSL https://raw.githubusercontent.com/kaiy0ri/albert/main/install.sh | sh"
 }
 
 func cmdDown(a *app, args []string) int {

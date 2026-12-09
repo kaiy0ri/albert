@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	userAgent    = "albert (github.com/kamllistos/albert)"
+	userAgent    = "albert (github.com/kaiy0ri/albert)"
 	maxBodyBytes = 8 << 20
 )
 
@@ -243,7 +243,7 @@ func (c *Client) NewerAlbert(ctx context.Context, current string) (string, error
 	var rel struct {
 		TagName string `json:"tag_name"`
 	}
-	if err := c.get(ctx, c.GitHubURL+"/repos/kamllistos/albert/releases/latest", &rel); err != nil {
+	if err := c.get(ctx, c.GitHubURL+"/repos/kaiy0ri/albert/releases/latest", &rel); err != nil {
 		return "", err
 	}
 	latest := strings.TrimPrefix(rel.TagName, "v")

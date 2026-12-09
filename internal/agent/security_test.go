@@ -3,6 +3,7 @@ package agent
 import (
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -10,6 +11,7 @@ import (
 	"testing/fstest"
 	"time"
 
+	"github.com/kamllistos/albert"
 	"github.com/kamllistos/albert/internal/provider"
 )
 
@@ -457,3 +459,27 @@ func TestRefusalLogThrottled(t *testing.T) {
 }
 
 var _ provider.Provider = (*fakeProvider)(nil)
+
+func TestEmbeddedFaviconsServed(t *testing.T) {
+	ui, err := fs.Sub(albert.Files, "web")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := testConfig()
+	cfg.UI = ui
+	e := newEnv(t, cfg)
+	for path, want := range map[string]string{
+		"/favicon.svg":          "image/svg+xml",
+		"/icon-48.png":          "image/png",
+		"/apple-touch-icon.png": "image/png",
+	} {
+		w := serve(e.h, request("GET", path, ""))
+		wantStatus(t, w, http.StatusOK)
+		if ct := w.Header().Get("Content-Type"); ct != want {
+			t.Errorf("%s Content-Type = %q, want %q", path, ct, want)
+		}
+		if w.Body.Len() == 0 {
+			t.Errorf("%s body is empty", path)
+		}
+	}
+}

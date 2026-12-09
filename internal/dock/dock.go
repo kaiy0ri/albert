@@ -19,7 +19,7 @@ import (
 // Container is the name of the GUI container.
 const Container = "albert-ui"
 
-const registryImage = "ghcr.io/kamllistos/albert-ui:"
+const registryImage = "ghcr.io/kaiy0ri/albert-ui:"
 
 // Image returns the image for a build version. "dev" builds are local-only.
 func Image(version string) string {

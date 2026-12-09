@@ -1,7 +1,7 @@
 # Albert — Design Spec
 
 Date: 2026-10-21
-Repo: `github.com/kamllistos/albert`
+Repo: `github.com/kaiy0ri/albert`
 Status: Approved design, pending implementation plan
 
 ## 1. Purpose
@@ -137,7 +137,7 @@ The outdated check repeats every 6h while the agent runs.
 
 ### 3.7 Docker control (`internal/dock`)
 
-Uses the `docker` CLI (no SDK dependency). `up`: ensure image exists (pull `ghcr.io/kamllistos/albert-ui:<version>`, else build locally from the Dockerfile embedded in the binary), then `docker run -d --rm --name albert-ui -p 127.0.0.1:7879:80 -e ALBERT_AGENT=host.docker.internal:<port>` (no token in the container). After start, `up` checks the window answers through Caddy and falls back to native mode if it doesn't. `down`: `docker stop albert-ui`.
+Uses the `docker` CLI (no SDK dependency). `up`: ensure image exists (pull `ghcr.io/kaiy0ri/albert-ui:<version>`, else build locally from the Dockerfile embedded in the binary), then `docker run -d --rm --name albert-ui -p 127.0.0.1:7879:80 -e ALBERT_AGENT=host.docker.internal:<port>` (no token in the container). After start, `up` checks the window answers through Caddy and falls back to native mode if it doesn't. `down`: `docker stop albert-ui`.
 
 ### 3.8 CLI (`cmd/albert`)
 
@@ -217,6 +217,6 @@ README.md
 ## 8. Distribution
 
 - GitHub Releases with darwin arm64 + amd64 binaries via goreleaser.
-- `install.sh` one-liner: `curl -fsSL https://raw.githubusercontent.com/kamllistos/albert/main/install.sh | sh` (installs to `~/.local/bin` or `/usr/local/bin`).
-- GUI image published to `ghcr.io/kamllistos/albert-ui` by GitHub Actions on tag; local build fallback until then.
+- `install.sh` one-liner: `curl -fsSL https://raw.githubusercontent.com/kaiy0ri/albert/main/install.sh | sh` (installs to `~/.local/bin` or `/usr/local/bin`).
+- GUI image published to `ghcr.io/kaiy0ri/albert-ui` by GitHub Actions on tag; local build fallback until then.
 - Homebrew tap deferred.

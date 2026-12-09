@@ -1,9 +1,9 @@
 #!/bin/sh
 # Installs the latest Albert release into ~/.local/bin.
-#   curl -fsSL https://raw.githubusercontent.com/kamllistos/albert/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/kaiy0ri/albert/main/install.sh | sh
 set -eu
 
-REPO="kamllistos/albert"
+REPO="kaiy0ri/albert"
 API="${ALBERT_RELEASE_API:-https://api.github.com/repos/$REPO/releases/latest}"
 BIN_DIR="$HOME/.local/bin"
 
